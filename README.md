@@ -2,6 +2,23 @@
 
 A production-ready WordPress theme for agencies, studios, and freelance portfolios — built entirely from scratch with **vanilla HTML5, CSS3, ES6 JavaScript, and PHP 8+**. No page builders (Elementor/Divi), no starter themes, no Bootstrap/Tailwind. Every line is hand-written against WordPress Core APIs and the WordPress Coding Standards.
 
+---
+![Project Home](theme.png)
+---
+---
+![Project Home](theme2.png)
+---
+---
+![Project Home](theme3.png)
+---
+---
+![Project Home](theme4.png)
+---
+---
+![Project Home](theme5.png)
+---
+
+
 ## Features
 
 - Mobile-first, fully responsive layout
