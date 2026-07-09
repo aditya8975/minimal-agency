@@ -1,0 +1,265 @@
+/*
+Theme Name: Minimal Agency
+Theme URI: https://github.com/yourusername/minimal-agency
+Author: Your Name
+Author URI: https://yourwebsite.com
+Description: A production-ready, mobile-first agency/portfolio theme built from scratch with vanilla HTML5, CSS3, ES6 JS and PHP 8+. No page builders, no frameworks. Features custom post types for Portfolio, Team Members and Testimonials, a full Customizer, accessible navigation, and WCAG-conscious markup.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 8.0
+Tested up to: 6.6
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: minimal-agency
+Tags: blog, portfolio, one-column, two-columns, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, accessibility-ready
+
+Minimal Agency is distributed under the terms of the GNU GPL v2 or later.
+*/
+
+/* -----------------------------------------------------------
+   1. CSS Custom Properties (Design Tokens)
+   These are overridden at runtime by inc/customizer.php via
+   wp_add_inline_style(), so Customizer changes need no rebuild.
+----------------------------------------------------------- */
+:root {
+    --color-primary: #1a1a2e;
+    --color-secondary: #e94560;
+    --color-text: #222222;
+    --color-text-muted: #6b7280;
+    --color-bg: #ffffff;
+    --color-bg-alt: #f7f7f9;
+    --color-border: #e5e7eb;
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --container-width: 1200px;
+    --radius: 8px;
+    --transition: 0.25s ease;
+}
+
+/* -----------------------------------------------------------
+   2. Reset / Base
+----------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.6;
+    font-size: 16px;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--color-secondary); text-decoration: none; transition: color var(--transition); }
+a:hover, a:focus { color: var(--color-primary); }
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+    margin: 0 0 0.5em;
+    color: var(--color-primary);
+}
+p { margin: 0 0 1.25em; }
+ul, ol { padding-left: 1.25em; }
+button, input, textarea, select { font-family: inherit; font-size: 1rem; }
+
+/* -----------------------------------------------------------
+   3. Accessibility helpers
+----------------------------------------------------------- */
+.screen-reader-text {
+    border: 0; clip: rect(1px,1px,1px,1px); clip-path: inset(50%);
+    height: 1px; margin: -1px; overflow: hidden; padding: 0;
+    position: absolute; width: 1px; word-wrap: normal !important;
+}
+.skip-link {
+    left: -9999px;
+    position: absolute;
+    top: 0;
+    z-index: 100000;
+    background: var(--color-primary);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 0 0 var(--radius) 0;
+}
+.skip-link:focus {
+    left: 0;
+}
+:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* -----------------------------------------------------------
+   4. Layout
+----------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+.section { padding: 4rem 0; }
+.section-alt { background: var(--color-bg-alt); }
+.section-header { text-align: center; max-width: 640px; margin: 0 auto 2.5rem; }
+.section-header p { color: var(--color-text-muted); }
+
+.grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.85rem 1.75rem;
+    border-radius: var(--radius);
+    background: var(--color-secondary);
+    color: #fff;
+    font-weight: 600;
+    border: 2px solid var(--color-secondary);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+.btn:hover, .btn:focus { background: transparent; color: var(--color-secondary); }
+.btn-outline { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+.btn-outline:hover { background: var(--color-primary); color: #fff; }
+
+.card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+
+/* -----------------------------------------------------------
+   5. Site Header / Navigation
+----------------------------------------------------------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    border-bottom: 1px solid var(--color-border);
+}
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+}
+.site-branding .custom-logo-link img { max-height: 44px; width: auto; }
+.site-title { font-size: 1.35rem; margin: 0; }
+.site-title a { color: var(--color-primary); }
+
+.menu-toggle {
+    display: inline-flex;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+.menu-toggle .bar {
+    display: block; width: 24px; height: 2px; background: var(--color-primary);
+    margin: 5px 0; transition: transform var(--transition), opacity var(--transition);
+}
+.menu-toggle[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.primary-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.primary-navigation {
+    display: none;
+    width: 100%;
+}
+.primary-navigation.is-open { display: block; }
+.primary-navigation ul li { border-bottom: 1px solid var(--color-border); }
+.primary-navigation ul li a { display: block; padding: 0.85rem 0; color: var(--color-primary); font-weight: 500; }
+.primary-navigation .current-menu-item > a { color: var(--color-secondary); }
+
+@media (min-width: 900px) {
+    .menu-toggle { display: none; }
+    .primary-navigation { display: block; width: auto; }
+    .primary-navigation ul { display: flex; gap: 2rem; }
+    .primary-navigation ul li { border-bottom: none; }
+    .primary-navigation ul li a { padding: 0.5rem 0; }
+}
+
+/* -----------------------------------------------------------
+   6. Hero
+----------------------------------------------------------- */
+.hero { padding: 5rem 0; text-align: center; background: var(--color-bg-alt); }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+.hero p { font-size: 1.15rem; color: var(--color-text-muted); max-width: 640px; margin-inline: auto 15.5rem; }
+
+/* -----------------------------------------------------------
+   7. Team / Testimonials / Portfolio
+----------------------------------------------------------- */
+.team-member { text-align: center; }
+.team-member img { border-radius: 50%; width: 140px; height: 140px; object-fit: cover; margin: 0 auto 1rem; }
+.team-member .position { color: var(--color-text-muted); font-size: 0.9rem; }
+
+.testimonial blockquote { font-style: italic; margin: 0 0 1rem; }
+.testimonial .author { font-weight: 600; color: var(--color-primary); }
+
+.portfolio-item a { position: relative; display: block; overflow: hidden; border-radius: var(--radius); }
+.portfolio-item img { transition: transform var(--transition); }
+.portfolio-item a:hover img { transform: scale(1.05); }
+.portfolio-item h3 { margin-top: 0.75rem; }
+
+/* -----------------------------------------------------------
+   8. Blog / Archive / Single
+----------------------------------------------------------- */
+.entry-meta { color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; }
+.entry-title a { color: var(--color-primary); }
+.post-thumbnail { border-radius: var(--radius); overflow: hidden; margin-bottom: 1rem; }
+.pagination { display: flex; gap: 0.5rem; justify-content: center; margin-top: 2.5rem; }
+.pagination a, .pagination span {
+    padding: 0.5rem 0.9rem; border: 1px solid var(--color-border); border-radius: var(--radius);
+}
+.pagination .current { background: var(--color-secondary); color: #fff; border-color: var(--color-secondary); }
+
+/* -----------------------------------------------------------
+   9. Widgets / Sidebar / Footer
+----------------------------------------------------------- */
+.widget { margin-bottom: 2rem; }
+.widget-title { font-size: 1.1rem; border-bottom: 2px solid var(--color-border); padding-bottom: 0.5rem; }
+
+.site-footer { background: var(--color-primary); color: #fff; padding: 3rem 0 1.5rem; }
+.site-footer a { color: #fff; opacity: 0.85; }
+.site-footer a:hover { opacity: 1; }
+.footer-widgets { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-bottom: 2rem; }
+@media (min-width: 768px) { .footer-widgets { grid-template-columns: repeat(3, 1fr); } }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.25rem; text-align: center; font-size: 0.9rem; }
+.social-links { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+
+/* -----------------------------------------------------------
+   10. Forms / Comments / Search
+----------------------------------------------------------- */
+.search-form { display: flex; gap: 0.5rem; }
+.search-form input[type="search"] {
+    flex: 1; padding: 0.65rem 0.9rem; border: 1px solid var(--color-border); border-radius: var(--radius);
+}
+.comment-form input, .comment-form textarea {
+    width: 100%; padding: 0.65rem 0.9rem; border: 1px solid var(--color-border); border-radius: var(--radius); margin-bottom: 1rem;
+}
+
+/* -----------------------------------------------------------
+   11. Utilities
+----------------------------------------------------------- */
+.text-center { text-align: center; }
+.mt-0 { margin-top: 0; }
+.visually-hidden { @extend .screen-reader-text; }
+.lazyload, img[loading="lazy"] { background: var(--color-bg-alt); }

@@ -1,0 +1,32 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Dependencies (if you later add a build step)
+node_modules/
+vendor/
+
+# Build output
+*.map
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local env
+.env
+.env.local
+
+# WordPress core / surrounding install (this repo tracks the THEME only,
+# not a full WP install — clone into wp-content/themes/minimal-agency)
+/wp-admin/
+/wp-includes/
+/wp-content/plugins/
+/wp-content/uploads/
+wp-config.php
